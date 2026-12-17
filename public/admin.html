@@ -108,6 +108,10 @@
         <label for="observacao">Observação (opcional)</label>
         <input type="text" id="observacao" placeholder="Ex: Cobrindo turno / Manutenção">
       </div>
+      <div>
+        <label for="lancado">Lançado</label>
+        <input type="checkbox" id="lancado">
+      </div>
       <div class="btn-group">
         <button type="submit" class="btn-primary" id="btnSalvar">Salvar Lançamento</button>
         <button type="button" class="btn-secondary" id="btnCancelar" style="display: none;">Cancelar</button>
@@ -185,10 +189,11 @@
 
       listaEl.innerHTML = filtrados.map(item => {
         const alerta = item.minutos > 120 ? '<span class="badge-alerta">+2h no dia</span>' : '';
+        const status = item.lancado ? '<span class="badge-alerta">Lançado</span>' : '';
         return `
           <div class="lista-item">
             <div class="item-info">
-              <div class="item-data">${formatarDataBR(item.data)} ${alerta}</div>
+              <div class="item-data">${formatarDataBR(item.data)} ${alerta} ${status}</div>
               ${item.observacao ? `<div class="item-obs">${item.observacao}</div>` : ''}
             </div>
             <div class="item-horas">${minutosParaHHMM(item.minutos)}</div>
@@ -207,7 +212,8 @@
       const payload = {
         data: dataInput.value,
         minutos: hhmmParaMinutos(horasInput.value),
-        observacao: obsInput.value
+        observacao: obsInput.value,
+        lancado: document.getElementById('lancado').checked
       };
 
       const res = id
@@ -240,6 +246,7 @@
       dataInput.value = item.data;
       horasInput.value = minutosParaHHMM(item.minutos);
       obsInput.value = item.observacao;
+      document.getElementById('lancado').checked = item.lancado;
 
       formTitulo.textContent = 'Editando Lançamento';
       btnSalvar.textContent = 'Atualizar';

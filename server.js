@@ -87,7 +87,7 @@ app.get('/admin.html', exigirAuth, (req, res) => {
 
 // Adicionar novo registro
 app.post('/api/horas', exigirAuth, (req, res) => {
-  const { data, minutos, observacao } = req.body;
+  const { data, minutos, observacao, lancado } = req.body;
 
   if (!data || typeof minutos !== 'number' || minutos <= 0) {
     return res.status(400).json({ erro: 'Data e quantidade de horas válidas são obrigatórias.' });
@@ -98,7 +98,8 @@ app.post('/api/horas', exigirAuth, (req, res) => {
     id: Date.now().toString(),
     data,
     minutos,
-    observacao: (observacao || '').trim()
+    observacao: (observacao || '').trim(),
+    lancado: lancado === true || lancado === 'true'
   };
 
   dados.push(novoRegistro);
@@ -109,7 +110,7 @@ app.post('/api/horas', exigirAuth, (req, res) => {
 // Editar registro existente
 app.put('/api/horas/:id', exigirAuth, (req, res) => {
   const { id } = req.params;
-  const { data, minutos, observacao } = req.body;
+  const { data, minutos, observacao, lancado } = req.body;
 
   if (!data || typeof minutos !== 'number' || minutos <= 0) {
     return res.status(400).json({ erro: 'Data e quantidade de horas válidas são obrigatórias.' });
@@ -126,7 +127,8 @@ app.put('/api/horas/:id', exigirAuth, (req, res) => {
     ...dados[index],
     data,
     minutos,
-    observacao: (observacao || '').trim()
+    observacao: (observacao || '').trim(),
+    lancado: lancado === true || lancado === 'true'
   };
 
   salvarDados(dados);
