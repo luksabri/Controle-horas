@@ -153,7 +153,8 @@ Retorna todos os registros de horas extras, ordenados por data (decrescente).
     "id": "123456789",
     "data": "2024-01-15",
     "minutos": 120,
-    "observacao": "Horas extras por projeto X"
+    "observacao": "Horas extras por projeto X",
+    "lancado": true
   }
 ]
 ```
