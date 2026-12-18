@@ -44,8 +44,8 @@ npm start
 | Variável | Descrição | Padrão |
 |----------|-----------|--------|
 | `PORT` | Porta em que o servidor será executado | `3000` |
-| `AUTH_USER` | Usuário para autenticação básica | `luciano` |
-| `AUTH_PASS` | Senha para autenticação básica | `784512` |
+| `AUTH_USER` | Usuário para autenticação básica | `visitante` |
+| `AUTH_PASS` | Senha para autenticação básica | `teste2026` |
 
 ## Estrutura do Projeto
 

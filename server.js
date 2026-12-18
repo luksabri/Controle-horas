@@ -5,8 +5,8 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const AUTH_USER = process.env.AUTH_USER || 'luciano';
-const AUTH_PASS = process.env.AUTH_PASS || '784512';
+const AUTH_USER = process.env.AUTH_USER || 'visitante';
+const AUTH_PASS = process.env.AUTH_PASS || 'teste2026';
 
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'dados.json');

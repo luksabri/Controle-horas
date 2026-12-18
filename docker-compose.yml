@@ -6,7 +6,7 @@ services:
     ports:
       - "3080:3000"
     environment:
-      - AUTH_USER=luciano
-      - AUTH_PASS=784512
+      - AUTH_USER=${AUTH_USER:-visitante}
+      - AUTH_PASS=${AUTH_PASS:-teste2026}
     volumes:
       - ./data:/app/data
