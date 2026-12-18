@@ -132,10 +132,11 @@
 
       listaEl.innerHTML = filtrados.map(item => {
         const alerta = item.minutos > 120 ? '<span class="badge-alerta">+2h no dia</span>' : '';
+        const status = item.lancado ? '<span class="badge-alerta">Lançado</span>' : '';
         return `
           <div class="lista-item">
             <div class="item-info">
-              <div class="item-data">${formatarDataBR(item.data)} ${alerta}</div>
+              <div class="item-data">${formatarDataBR(item.data)} ${alerta} ${status}</div>
               ${item.observacao ? `<div class="item-obs">${item.observacao}</div>` : ''}
             </div>
             <div class="item-horas">${minutosParaHHMM(item.minutos)}</div>
